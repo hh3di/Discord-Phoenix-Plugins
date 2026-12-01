@@ -79,11 +79,9 @@
       Logger.info("Starting Read All operation.");
       const count = await markAllGuildsAsRead();
       if (count === 0) {
-        phoenix.ui.toast("No unread server notifications found.");
         Logger.info("No unread servers found.");
         return;
       }
-      phoenix.ui.toast(`Marked ${count} server(s) as read.`);
       Logger.info(`Successfully marked ${count} server(s) as read.`);
     } catch (error) {
       Logger.warn(`Failed to mark servers as read: ${getErrorMessage(error)}`);
